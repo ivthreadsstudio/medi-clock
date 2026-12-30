@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medi-Clock sample</title><link rel="icon" href="data:,"><link rel="stylesheet" href="shared/base.css">
+<style>body{height:100dvh;display:flex;flex-direction:column;background:#dbe5e1}.bar{padding:14px 24px;display:flex;gap:6px 22px;align-items:baseline;flex-wrap:wrap}h1{font-size:25px}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:24px;padding:0 24px 24px}iframe{border:0;width:100%;height:100%;background:#fff;display:block}
+.pc{border-radius:14px;overflow:hidden}.ph{border:10px solid #14201d;border-radius:38px;overflow:hidden;max-height:800px}
+.links{display:none;padding:20px;gap:14px;flex-direction:column}.links a{text-align:center;text-decoration:none}
+@media(max-width:1050px){.stage{display:none}.links{display:flex}}</style></head><body>
+<div class="bar"><h1>Medi-Clock</h1><p>The pharmacist ticks the dose on the left. The patient sees what to take, and when, on the right.</p></div>
+<div class="stage"><div class="pc"><iframe id="pc" title="Pharmacy billing software" src="billing/index.html" allow="camera"></iframe></div><div class="ph"><iframe id="ph" title="Patient app" src="app/index.html" allow="camera"></iframe></div></div>
+<div class="links"><a class="btn" href="app/index.html">Open the patient app</a><a class="btn alt" href="billing/index.html">Open the billing software</a></div>
+<script>addEventListener('message',e=>{if(e.source===pc.contentWindow&&typeof e.data?.mediclock==='string')ph.contentWindow.postMessage(e.data,'*')})</script></body></html>
